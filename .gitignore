@@ -1,0 +1,56 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# Python（本地 venv、脚本缓存）
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Node 依赖
+node_modules/
+
+# Next.js（frontend）
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# 本地环境变量
+.env
+.env.*
+!.env.example
+
+# 开发/验收产物
+frontend/.ui-shots/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript / 工具链
+*.tsbuildinfo
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# 测试与覆盖率
+coverage/
+
+# 部署平台
+.vercel
+
+# IDE（个人配置不入库）
+.idea/
+*.swp
+*~
+
+# 项目外/非源码资料（Word 原稿、临时锁文件）
+*.docx
+~$*.docx
+
+# 证书与密钥
+*.pem

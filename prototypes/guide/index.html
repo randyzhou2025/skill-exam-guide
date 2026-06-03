@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能考 - 上海补贴考试指南</title>
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div class="proto-banner">静态原型 · 指南型 Guide · 数据核实 2026-05-31 · jinengkao.com/sh</div>
+<header class="site-header"><div class="container header-inner">
+  <a class="logo" href="index.html"><span>技能考</span><span class="logo-sub">jinengkao.com/sh · 上海站</span></a>
+  <nav class="nav">
+    <a href="index.html" class="active">首页</a>
+    <a href="../hybrid/index.html">混合型 UI →</a>
+    <a href="../directory/index.html">目录型</a>
+    <a href="../shared/policy.html">政策速查</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero"><div class="container">
+  <div class="hero-badge">持续更新 · 已收录 <span id="exam-count">9</span> 个热门项目 · 2026 目录</div>
+  <h1>把上海补贴考证的<br>路径、费用、补贴<br>一次看清楚</h1>
+  <p>独立核验报名主体与官方认定费，每条信息附原始出处。先查再考，避免把培训费当成报名费。</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#exams">浏览热门项目</a>
+    <a class="btn btn-outline" href="../shared/policy.html">补贴标准速查</a>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <h2 class="section-title">关键结论</h2>
+  <p class="section-desc">来自 2026 版核验表，报名前建议先看</p>
+  <div class="grid grid-2" id="conclusions"></div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="container">
+  <h2 class="section-title">按场景找考试</h2>
+  <div class="grid grid-4" id="scenarios"></div>
+</div></section>
+
+<section id="exams"><div class="container">
+  <h2 class="section-title">热门项目精选</h2>
+  <p class="section-desc">补贴目录内、热度高、报名路径与费用可核验</p>
+  <div class="grid grid-3" id="exam-grid"></div>
+</div></section>
+
+<section><div class="container">
+  <h2 class="section-title">我们的方法</h2>
+  <div class="grid grid-2 method-grid">
+    <div class="card"><h3>官方出处优先</h3><p>人社通知、鉴定官网、评价机构 PDF 为主来源，机构文章仅作辅助。</p></div>
+    <div class="card"><h3>费用拆分展示</h3><p>认定/考试费与培训费分开；补贴指考后申领的技能提升补贴。</p></div>
+    <div class="card"><h3>标注核实日期</h3><p>政策与目录年度更新，页面标注 policyVersion 与 updatedAt。</p></div>
+    <div class="card"><h3>标出报名主体</h3><p>明确哪些可个人报、哪些必须机构代报，减少无效咨询。</p></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="container">
+  <p><strong>技能考</strong> — 把技能考试的路径、费用、补贴一次看清楚</p>
+  <p style="margin-top:8px"><a href="../shared/policy.html">政策与出处</a></p>
+  <p class="footer-disclaimer">独立信息站，非上海市人力资源和社会保障局官方网站。内容仅供查阅参考，不构成官方承诺；报名及补贴以主管部门最新政策为准。</p>
+  <p style="margin-top:12px">© 2026 技能考 · 数据口径：上海2026职业技能提升补贴目录</p>
+</div></footer>
+<script src="../shared/data.js"></script>
+<script src="../shared/app.js"></script>
+
+<script>
+document.getElementById("exam-count").textContent = SITE_DATA.site.examCount;
+document.getElementById("conclusions").innerHTML = SITE_DATA.keyConclusions.map((t,i)=>
+  `<div class="card conclusion-card"><div class="num">结论 ${i+1}</div><p>${t}</p></div>`).join("");
+document.getElementById("scenarios").innerHTML = SITE_DATA.scenarios.map(s=>{
+  const n = SITE_DATA.exams.filter(e=>e.scenario===s.id).length;
+  return `<div class="card scenario-card" onclick="location.href='#exams'"><h3>${s.name}</h3><p>${s.desc}</p><p class="arrow">${n} 个项目 →</p></div>`;
+}).join("");
+document.getElementById("exam-grid").innerHTML = SITE_DATA.exams.map(e=>renderExamCard(e,"detail.html")).join("");
+</script>
+</body></html>

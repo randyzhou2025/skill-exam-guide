@@ -1,0 +1,18 @@
+# 技能考 frontend — 与 ExamMaster 同机部署示例
+# 用法：在仓库根目录
+#   docker compose -f docker/docker-compose.yml up -d --build
+
+services:
+  jinengkao_frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    image: jinengkao-frontend:latest
+    container_name: jinengkao_frontend
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      # 容器内反代到宿主机 exam_api（与 ExamMaster compose 同机时）
+      API_PROXY_TARGET: ${API_PROXY_TARGET:-http://host.docker.internal:3011}
+    ports:
+      - "127.0.0.1:3020:3000"

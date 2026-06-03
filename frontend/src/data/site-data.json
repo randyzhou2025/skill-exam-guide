@@ -1,0 +1,464 @@
+{
+  "site": {
+    "name": "技能考",
+    "slogan": "把技能考试的路径、费用、补贴一次看清楚",
+    "domain": "jinengkao.com/sh",
+    "city": "上海",
+    "updatedAt": "2026-06-02",
+    "policyVersion": "2026",
+    "examCount": 9
+  },
+  "keyConclusions": [
+    "个人可直接报名或预约：消防设施操作员、人工智能训练师（五级至三级）、网络与信息安全管理员（五级至三级）、全媒体运营师、电子商务师（网商）、互联网营销师（直播销售员）、家政服务员（以协会当期公告为准）。",
+    "人工智能训练师二级/一级：上海市仅上海交通大学具备认定资格，须满足更高工作年限并通常含综合评审（论文/答辩），以单位推荐/团体申报为主，个人很难直接报考。",
+    "通常必须通过机构/单位组织报名：特种作业人员（低压/高压电工、焊接与热切割、高处作业等）和养老护理员。养老护理员2026年上海中福会养老院公告明确\"不接受个人申报\"。",
+    "费用要拆开看：官方考务/认定费通常为几百元；培训机构收费是另一项费用，可能从数百到数千元不等，不等同于官方报名费。",
+    "补贴不是报名即领，而是取得目录内证书后按上海政策申领。不同身份按不同比例享受；在职人员通常需获证后持续在沪就业满6个月。"
+  ],
+  "subsidyTable": [
+    {
+      "class": "A类 重点支持",
+      "l5": "1950",
+      "l4": "2600",
+      "l3": "3250",
+      "l2": "3900",
+      "l1": "4550",
+      "noLevel": "1000"
+    },
+    {
+      "class": "B类 急需紧缺",
+      "l5": "1500",
+      "l4": "2000",
+      "l3": "2700",
+      "l2": "3200",
+      "l1": "3700",
+      "noLevel": "800"
+    },
+    {
+      "class": "C类 其他补贴",
+      "l5": "800",
+      "l4": "800",
+      "l3": "1500",
+      "l2": "1500",
+      "l1": "1500",
+      "noLevel": "500"
+    }
+  ],
+  "subsidyLayers": {
+    "intro": "上海技能相关资助可分三层、符合条件可叠加：① 市级技能提升补贴（人社，按证书等级，沪人社规〔2025〕7 号与 2026 年补贴目录）；② 市总工会「职工技能等级晋升资助」（限本市工会会员，与人社市补独立）；③ 区级补贴（部分区另有，标准因区而异）。三层须分别申请，不能互相替代。",
+    "ratio": "市级补贴按身份发放不同比例：在职从业人员（不限户籍）按标准的 80%；灵活就业人员、本市户籍登记失业人员、残疾人、退役士兵等按 100%。公务员、事业单位从事非技能岗位人员等通常不在市补范围。每人每年一般限申领 1 次市补。",
+    "union": [
+      { "level": "首席技师", "amount": "一次性资助 4000 元" },
+      { "level": "特级技师", "amount": "一次性资助 3000 元" },
+      { "level": "一级 / 高级技师", "amount": "一次性资助 2000 元" },
+      { "level": "二级 / 技师", "amount": "一次性资助 1000 元" },
+      { "level": "三级 / 高级工（十九个特定工种）", "amount": "一次性资助 800 元。2026 年度范围含人工智能训练师、网络与信息安全管理员、计算机程序设计员等 19 个工种；其他工种三级不享受此项" }
+    ],
+    "unionNote": "限本市工会会员并持有效工会会员服务卡；证书须为本市人社认定或备案、发证日期 2023 年 1 月 1 日以后。通过随申办或上海一网通办搜索「职工技能等级晋升资助」在线申请，与人社市级补贴可叠加。金额以市总工会当年度通知为准。",
+    "district": "部分区在市级补贴之外另设区级技能提升补贴。浦东新区 2026 年新政示例：A 类高级工基准 1800 元/人（按身份 80%—120%），须在本区参加社会化认定或社保/活动在浦东等，具体以浦东就促中心当年口径为准（咨询电话 021-58477556）。其他区标准各异或暂无统一公开标准，须以本人社保所在区当年通知为准。"
+  },
+  "scenarios": [
+    {
+      "id": "fire-emergency",
+      "name": "消防与应急",
+      "desc": "消防设施操作员、特种作业操作证"
+    },
+    {
+      "id": "digital-ai",
+      "name": "数字化 / AI",
+      "desc": "人工智能训练师、网络与信息安全管理员"
+    },
+    {
+      "id": "media-ecommerce",
+      "name": "新媒体 / 电商",
+      "desc": "全媒体运营师、电商师、互联网营销师"
+    },
+    {
+      "id": "care-service",
+      "name": "养老与家政",
+      "desc": "养老护理员、家政服务员"
+    }
+  ],
+  "feeTips": [
+    "官方考务费/认定费：由考试系统、政务收费目录或备案评价机构公布，通常几百元。",
+    "培训费/机构服务费：由培训机构自行定价，通常不等同于报名费。特种作业、养老护理员更常见\"培训+考试\"打包报价。",
+    "社交媒体/机构文章仅作市场样本，不作为官方收费依据。",
+    "\"包过、免考、内部名额\"等说法风险高。正规证书应能在人社、消防鉴定网或政务系统查询。"
+  ],
+  "exams": [
+    {
+      "name": "消防设施操作员",
+      "fullName": "消防设施操作员",
+      "slug": "fire-operator",
+      "scenario": "fire-emergency",
+      "subsidyClass": "C",
+      "subsidySummary": "C类；五级/四级800元，三级及以上1500元",
+      "personalRegistration": "是。全国统一系统个人注册、预约报名。",
+      "personalAllowed": true,
+      "requirements": "通常要求高中/中专同等及以上学历，并按申报等级满足工作年限、已有证书或相关学历等条件；2026年10月1日起按新版国家职业标准实施。",
+      "registration": "进入“消防职业技能鉴定考试网”→考生注册/预约报名→选择上海鉴定站、等级/方向→上传身份证、学历、承诺/工作证明等材料→审核→缴费→打印准考证。报名入口：https://xfhyjd.119.gov.cn/",
+      "examFee": "上海站公开可核验的统一收费表未查到；以系统审核后显示的缴费金额为准。全国其他省份常见鉴定费约200-500元，部分省份免收；培训费通常另计。",
+      "popularity": "极高。国家消防救援局2025年报告披露：全国新增报名185.8万人，合格取证50.2万人，累计取证341.5万人次。",
+      "popularityLevel": "very_high",
+      "difficulty": "中等偏上。理论机考+技能实操；中级维保/监控方向实操更吃设备训练。",
+      "difficultyLevel": "hard",
+      "sourceRefs": "[4][5][6]"
+    },
+    {
+      "name": "特种作业人员",
+      "fullName": "特种作业人员（低压/高压电工、焊接与热切割、高处作业等）",
+      "slug": "special-operation",
+      "scenario": "fire-emergency",
+      "subsidyClass": "C",
+      "subsidySummary": "C类；通常按不分等级证书500元",
+      "personalRegistration": "通常需通过培训机构/单位组织。个人可查询并选择区应急局公布的安全培训机构，但不宜理解为纯线上个人自主报考。",
+      "personalAllowed": false,
+      "requirements": "18周岁至法定退休年龄；具备相应健康条件；一般需初中及以上文化程度；危险化学品特种作业等另有更高学历/专业要求。",
+      "registration": "先在上海应急管理局公布的各区安全培训机构名录中选择机构→按机构要求提交材料并完成培训→参加安全技术考试→通过后办理特种作业操作证。政务服务事项链接：https://zwdt.sh.gov.cn/govPortals/bsfw/item/b57623c5-1a41-4501-a9d4-471ded4d622b",
+      "examFee": "官方考试费：首次考试60元/人次，复审考试50元/人次。培训费另计；第三方样本显示上海低压电工常见约600-800元，非官方收费标准。",
+      "popularity": "极高。上海工程、物业、工厂、施工运维岗位刚需；低压电工类咨询和培训市场长期高频。",
+      "popularityLevel": "very_high",
+      "difficulty": "低压电工中等；高压、焊接、高处作业风险和实操要求更高。",
+      "difficultyLevel": "easy",
+      "sourceRefs": "[7][8][9][20]"
+    },
+    {
+      "name": "人工智能训练师",
+      "fullName": "人工智能训练师",
+      "slug": "ai-trainer",
+      "scenario": "digital-ai",
+      "subsidyClass": "A",
+      "subsidySummary": "A类（重点支持）。市级补贴目录标准：五级1950 / 四级2600 / 三级3250 / 二级3900 / 一级4550 元（在职按80%，如三级2600元；灵活就业、登记失业等按100%）。另可叠加市总工会资助（三级800元，须工会会员）及部分区级补贴，详见下方「补贴怎么叠加」。",
+      "personalRegistration": "五级至三级：个人可报；二级/一级：个人通常无法直接报考（仅上海交大认定，需更高资历，见「各等级报名方式」）。",
+      "personalAllowed": true,
+      "registrationByLevel": "【五级/四级/三级】个人可申报：① 上海交通大学（长宁区法华镇路535号主楼216室，电话021-62933821，需邮件/电话预约）；② 上海市计算技术研究所（静安区愚园路546号8号楼207室）；③ 上海市人工智能行业协会（按当期公告）。团体申报由培训机构/院校经自助经办系统代办。\n\n【二级/技师、一级/高级技师】目前上海市仅上海交通大学具备认定资格（上海交大官网明确：「目前上海市仅我校获得《人工智能训练师》高阶段技师/二级、高级技师/一级的认定资格」）。须满足国标更高工作年限（如取得三级后累计从事满4—5年方可报二级），且含综合评审（论文/答辩等）。虽交大页面写「个人申报」可预约，但实践中门槛高、名额有限，通常以单位推荐/团体申报为主，个人很难像三四级那样直接报考。",
+      "unionTradeLevel3": true,
+      "subsidyDisplay": {
+        "refLevel": "l3",
+        "refLevelLabel": "三级（高级工）",
+        "rationale": "多数考生目标为三级。二级/一级市补虽更高（3900/4550元），但仅上海交大可评、需更高资历与综合评审，个人通常难以直接报考，故卡片不以一级市补作为「最高可领」。",
+        "layers": [
+          {
+            "name": "市级技能提升补贴",
+            "amountFull": 3250,
+            "amountEmployed": 2600,
+            "note": "A类重点支持项目；在职从业人员按80%（2600元），灵活就业/登记失业/残疾人/退役士兵等按100%（3250元）。沪人社规〔2025〕7号、2026年补贴目录。"
+          },
+          {
+            "name": "市总工会职工技能等级晋升资助",
+            "amountFull": 800,
+            "note": "人工智能训练师属2026年度十九个特定工种高级工范围；须本市工会会员，随申办申请；与人社市补独立叠加。发证日期须2023年1月1日以后。"
+          },
+          {
+            "name": "区级技能提升补贴（以浦东新区2026年为例）",
+            "amountFull": 1800,
+            "amountEmployed": 1440,
+            "note": "A类高级工基准1800元/人；须在本区参加社会化认定或社保/活动在浦东，按身份80%—120%。其他区标准各异，须以所在区当年通知为准。"
+          }
+        ],
+        "totalFull": 5850,
+        "totalEmployed": 4840,
+        "cardNote": "三级 · 市补+工会+区补可叠加"
+      },
+      "requirements": "年满16周岁并符合国家职业标准。四级：本职业满5年，或持五级证书满3年，或相关专业中专/大专/本科（含在读）等。三级：持四级证书满4年，或相关专业大专/本科，或从事AI/数据/技术类满10年等。二级：持三级证书后累计从事满4—5年，或符合相应职称路径，且须通过综合评审。一级：持二级证书后累计从事满5年等，且须通过综合评审。",
+      "registration": "上海交大：gjzs.sjtu.edu.cn/skill，个人需邮件/电话预约后至法华镇路535号216室办理；上海市计算技术研究所：sh-sict.com/e/member/login/；上海市人工智能行业协会：按 rsj.sh.gov.cn 当期评价公告。团体申报经上海市人社自助经办系统（zzjb.rsj.sh.gov.cn）由机构代办。",
+      "examFee": "官方认定费（以上海交大、计算所当期公告为准）：四级400元，三级500元；补考按模块收费。二级/一级以上海交大当期公告为准。",
+      "popularity": "高。上海官方报道：2025年上海人工智能训练师评价1.63万人次参加，1.09万人取证。",
+      "popularityLevel": "high",
+      "difficulty": "四级中等；三级中等偏上（AI基础、数据处理、模型应用、业务流程）。二级/一级含综合评审（论文/答辩），难度显著上升。",
+      "difficultyLevel": "hard",
+      "sourceRefs": "[1][2][10][11][12][24][25][26][27][28]"
+    },
+    {
+      "name": "网络与信息安全管理员",
+      "fullName": "网络与信息安全管理员",
+      "slug": "network-security-admin",
+      "scenario": "digital-ai",
+      "subsidyClass": "A",
+      "subsidySummary": "A类（重点支持）。市级补贴：四级2600 / 三级3250 元（在职80%）。网络与信息安全管理员亦属市总工会十九个特定工种，三级可另享800元工会资助；部分区另有区级补贴。",
+      "personalRegistration": "五级至三级：个人可报；二级/一级：仅上海交大具备本市认定资格，门槛高，通常以团体申报为主。",
+      "personalAllowed": true,
+      "registrationByLevel": "【五级/四级/三级】上海交大、上海市计算技术研究所均受理个人报名（交大需预约）。\n\n【二级/一级】上海市仅上海交通大学具备网络与信息安全管理员及人工智能训练师的高等级认定资质；二级/一级须满足更高工作年限，个人很难像三四级那样直接报考，通常以单位/培训机构团体申报为主。",
+      "unionTradeLevel3": true,
+      "subsidyDisplay": {
+        "refLevel": "l3",
+        "refLevelLabel": "三级（高级工）",
+        "rationale": "以三级为常见报考目标；二级/一级市补更高但认定门槛与个人可报性不同。",
+        "layers": [
+          {
+            "name": "市级技能提升补贴",
+            "amountFull": 3250,
+            "amountEmployed": 2600,
+            "note": "A类重点支持；在职80%，失业等100%。"
+          },
+          {
+            "name": "市总工会职工技能等级晋升资助",
+            "amountFull": 800,
+            "note": "网络与信息安全管理员属2026年度十九个特定工种高级工范围。"
+          }
+        ],
+        "totalFull": 4050,
+        "totalEmployed": 3400,
+        "cardNote": "三级 · 市补+工会可叠加"
+      },
+      "requirements": "年满16周岁并符合国家职业标准。三级一般需要更充分的网络、安全、运维或相关学历/工作经历支撑。二级/一级须满足国标更高年限与评审要求。",
+      "registration": "上海交大或上海市计算技术研究所个人窗口报名；按公告提交身份证、学历/学信网材料、工作年限或社保证明等，审核后缴费。链接：https://gjzs.sjtu.edu.cn/skill；https://sh-sict.com/e/member/login/",
+      "examFee": "官方认定费：四级500元，三级550元。",
+      "popularity": "中高。网络安全岗位刚需，但公开报名人数未见统一披露；热度低于消防、特种作业和AI训练师。",
+      "popularityLevel": "medium_high",
+      "difficulty": "偏高。对网络基础、安全工具、应急处置和实操环境理解有要求。",
+      "difficultyLevel": "hard",
+      "sourceRefs": "[10][11][26][27]"
+    },
+    {
+      "name": "全媒体运营师",
+      "fullName": "全媒体运营师（直播运营/流量运营/视听运营）",
+      "slug": "omni-media-operator",
+      "scenario": "media-ecommerce",
+      "subsidyClass": "B",
+      "subsidySummary": "B类；四级2000元，三级2700元",
+      "personalRegistration": "是。上海市多媒体行业协会支持个人申报，个人通过协会系统预审。",
+      "personalAllowed": true,
+      "requirements": "年满16周岁并符合国家职业标准；四级/三级按工作年限、已有证书、相关学历等条件申报。",
+      "registration": "进入上海市多媒体行业协会报名系统→选择计划→资格预审→按要求提交材料→审核后缴费→考前打印准考证。报名入口：https://edu.mia.org.cn/planlist/mia；指南：https://edu.mia.org.cn/guide.html",
+      "examFee": "官方认定费：直播运营/流量运营/视听运营四级400元，三级500元；补考按模块收费。",
+      "popularity": "高。直播、短视频、流量运营、电商内容岗位覆盖面大；个人报名入口明确。",
+      "popularityLevel": "high",
+      "difficulty": "中等。实操更看内容运营、数据分析、平台规则和案例能力。",
+      "difficultyLevel": "medium",
+      "sourceRefs": "[13]"
+    },
+    {
+      "name": "电子商务师",
+      "fullName": "电子商务师（网商）",
+      "slug": "ecommerce-specialist",
+      "scenario": "media-ecommerce",
+      "subsidyClass": "B",
+      "subsidySummary": "B类；四级2000元，三级2700元",
+      "personalRegistration": "是，但个人报名为线下办理。团体可经培训机构/院校线上申报。",
+      "personalAllowed": true,
+      "requirements": "年满16周岁并符合国家职业标准；四级/三级按工作年限、证书或相关学历路径申报。",
+      "registration": "个人到上海市电子商务行业协会办理：上海市虹口区大连路1619号骏丰国际财富广场20楼2004室；公告/查询：https://www.sh-ec.org.cn/article/13_1302_0_0.html",
+      "examFee": "官方认定费：四级400元，三级500元；补考按模块收费。",
+      "popularity": "高。电商、直播电商、私域、跨境运营岗位覆盖面大。公开报名人数未见统一披露。",
+      "popularityLevel": "high",
+      "difficulty": "中等。运营知识、平台规则、交易流程和数据分析是重点。",
+      "difficultyLevel": "medium",
+      "sourceRefs": "[14]"
+    },
+    {
+      "name": "互联网营销师",
+      "fullName": "互联网营销师（直播销售员）",
+      "slug": "internet-marketer",
+      "scenario": "media-ecommerce",
+      "subsidyClass": "C",
+      "subsidySummary": "C类；五级/四级800元，三级1500元。若当期目录标注技岗匹配，申领补贴时需另验岗位匹配材料。",
+      "personalRegistration": "是。上海商学院支持个人线上预报名，初审后到校区办理后续。",
+      "personalAllowed": true,
+      "requirements": "年满16周岁并符合国家职业标准；五级门槛较低，四级/三级按工作年限、证书、相关学历等申报。",
+      "registration": "通过“上海商学院技能人才评价服务平台”微信小程序或网站预报名：http://jnrd.sbs.edu.cn →初审→到上海商学院中山西路校区办理后续→缴费→打印准考证。",
+      "examFee": "官方认定费：五级358元，四级418元，三级518元；补考分别按179/209/259元/科。",
+      "popularity": "高。直播销售、短视频带货和本地生活营销需求强；个人报名入口明确。",
+      "popularityLevel": "high",
+      "difficulty": "低到中等。五级较基础；三级对直播策划、销售转化、平台规则和数据复盘要求更高。",
+      "difficultyLevel": "easy",
+      "sourceRefs": "[15][16]"
+    },
+    {
+      "name": "养老护理员",
+      "fullName": "养老护理员",
+      "slug": "elderly-care-worker",
+      "scenario": "care-service",
+      "subsidyClass": "A",
+      "subsidySummary": "A类；五级1950元，四级2600元，三级3250元",
+      "personalRegistration": "否。上海中福会养老院2026公告明确：养老护理员职业技能等级认定不接受个人申报。",
+      "personalAllowed": false,
+      "requirements": "年满16周岁并符合养老护理员申报条件；五级可按拟从事/正在从事本职业申报，四级/三级需满足工作年限、证书或相关学历路径。",
+      "registration": "由所在社会培训机构、院校或用人单位进行资格初审后，通过上海市人社自助经办系统团体申报；证书由申报机构统一领取后发放给个人。",
+      "examFee": "官方认定考核费：五级380元，四级470元，三级660元。培训费另计，不同培训机构差异较大。",
+      "popularity": "高。上海老龄化、机构照护和居家照护需求强；2026年官方评价公告清晰，社会需求稳定。",
+      "popularityLevel": "high",
+      "difficulty": "中等。重实操、照护流程、安全护理和职业规范。",
+      "difficultyLevel": "medium",
+      "sourceRefs": "[17][18]"
+    },
+    {
+      "name": "家政服务员",
+      "fullName": "家政服务员（家务服务员/家庭照护员等方向）",
+      "slug": "domestic-worker",
+      "scenario": "care-service",
+      "subsidyClass": "A",
+      "subsidySummary": "A类；五级1950元，四级2600元，三级3250元（更高等级按A类标准）",
+      "personalRegistration": "一般可个人申报，也可团体申报；但应以上海市家庭服务业行业协会当期考试公告为准。",
+      "personalAllowed": true,
+      "requirements": "年满16周岁并符合对应等级申报条件。五级可按拟从事/从事本职业申报；四级/三级按工作年限、证书或相关学历路径。",
+      "registration": "关注上海市家庭服务业行业协会“考试公告”栏目，按当期公告办理；协会公告页：https://www.shhsia.org.cn/index/index/ksgg.html；如页面异常，可在人社“职业技能评价机构（项目）查询”中检索评价机构。",
+      "examFee": "2026官方考核费页面未能稳定访问，未取得可核验费用表；费用须以协会当期公告/现场审核缴费通知为准。",
+      "popularity": "高。家政服务、家庭照护、整理收纳等需求强；上海政策持续推动家政服务提质扩容。",
+      "popularityLevel": "high",
+      "difficulty": "低到中等。五级相对基础，三级对服务流程、照护能力和规范化要求更高。",
+      "difficultyLevel": "easy",
+      "sourceRefs": "[19][21][22]"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "无人机驾驶员",
+      "reason": "市场概念热，但上海补贴目录对应评价/报名路径与费用公开信息分散，且多数为培训机构报价，暂不列入“报名费用可核验”主表。"
+    },
+    {
+      "name": "广告设计师、BIM建筑信息模型技术员、商务数据分析师",
+      "reason": "目录内存在且有就业场景，但未找到上海近年较强公开报名人数或统一费用证据。"
+    },
+    {
+      "name": "计算机程序设计员",
+      "reason": "有上海备案评价机构和费用，但职业技能等级考试本身公开热度不如AI训练师/全媒体/消防/特种作业，暂不作为热门主项。"
+    },
+    {
+      "name": "人工智能数据标注、人工智能模型运用专项能力",
+      "reason": "上海政策明确支持，但2026具体评价机构、个人报名通道和费用公开信息仍需按每期公告核验；适合后续单独跟踪。"
+    }
+  ],
+  "sources": [
+    {
+      "ref": "1",
+      "title": "上海市职业技能提升补贴目录（2026年）发布通知",
+      "url": "https://rsj.sh.gov.cn/tjypx_17737/20260116/t0035_1438001.html"
+    },
+    {
+      "ref": "2",
+      "title": "上海市人社局/财政局",
+      "url": "职业技能提升补贴政策及A/B/C标准：https://www.shanghai.gov.cn/202511bmgfxwj/20250611/589f4ed6333c4c0a924f0aae3830f774.html"
+    },
+    {
+      "ref": "3",
+      "title": "上海职业技能提升补贴线上申请说明（随申办）",
+      "url": "https://rsj.sh.gov.cn/trdhy_17355/20260525/bfbb3b8e546244c286de51aa22cacf95.html"
+    },
+    {
+      "ref": "4",
+      "title": "消防职业技能鉴定考试网",
+      "url": "https://xfhyjd.119.gov.cn/"
+    },
+    {
+      "ref": "5",
+      "title": "国家消防救援局",
+      "url": "消防设施操作员2025报名/取证数据：https://www.119.gov.cn/zfxxgk/fdzdgknr/tzgg/2026/53762.shtml"
+    },
+    {
+      "ref": "6",
+      "title": "国家职业标准《消防设施操作员（2026年版）》解读",
+      "url": "https://www.119.gov.cn/zfxxgk/fdzdgknr/zcfg/2026/54307.shtml"
+    },
+    {
+      "ref": "7",
+      "title": "上海一网通办",
+      "url": "特种作业人员职业资格认定（初次取证）：https://zwdt.sh.gov.cn/govPortals/bsfw/item/b57623c5-1a41-4501-a9d4-471ded4d622b"
+    },
+    {
+      "ref": "8",
+      "title": "上海市考试考务费目录清单",
+      "url": "特种作业人员安全技术考试费：https://zwdt.sh.gov.cn/govPortals/column/qdList/table4.html"
+    },
+    {
+      "ref": "9",
+      "title": "上海市应急管理局",
+      "url": "各区安全培训机构名录查询汇总：https://yjglj.sh.gov.cn/xxgk/xxgkml/aqsc/20220105/004148220e6541449db94fd63254bd03.html"
+    },
+    {
+      "ref": "10",
+      "title": "上海交通大学",
+      "url": "2026人工智能训练师/网络与信息安全管理员评价通知PDF：https://rsj.sh.gov.cn/cmsres/df/df046bdb49744910a462cbec3000ffeb/ebbaa0bcb8f09e4d2d11397545326d41.pdf"
+    },
+    {
+      "ref": "11",
+      "title": "上海市计算技术研究所",
+      "url": "2026人工智能训练师/网络安全等评价通知PDF：https://rsj.sh.gov.cn/cmsres/18/18fd9000ecf6408fb17be488c7cb7c32/21d6e1d8a586ebafe07b1dd45c6167d7.pdf"
+    },
+    {
+      "ref": "12",
+      "title": "上海人社报",
+      "url": "人工智能训练师评价人数报道PDF：https://rsj.sh.gov.cn/dzb/rsj/2026-04-02/pdf/01.pdf"
+    },
+    {
+      "ref": "13",
+      "title": "上海市多媒体行业协会",
+      "url": "2026全媒体运营师评价通知PDF：https://rsj.sh.gov.cn/cmsres/9b/9b9c55a8a590498786ac3e5a8dd64c49/f09ba1e4e88c8fafb838e7e2a8f5985f.pdf"
+    },
+    {
+      "ref": "14",
+      "title": "上海市电子商务行业协会",
+      "url": "2026电子商务师（网商）评价通知PDF：https://rsj.sh.gov.cn/cmsres/4e/4e7c5bc66911419ea078dab322497006/ded946d6ddb9b4d76a1d3393b7fab339.pdf"
+    },
+    {
+      "ref": "15",
+      "title": "上海商学院",
+      "url": "2026互联网营销师（直播销售员）评价通知：https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440526.html"
+    },
+    {
+      "ref": "16",
+      "title": "上海商学院技能人才评价服务平台",
+      "url": "http://jnrd.sbs.edu.cn"
+    },
+    {
+      "ref": "17",
+      "title": "上海中福会养老院",
+      "url": "2026养老护理员评价通知：https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440532.html"
+    },
+    {
+      "ref": "18",
+      "title": "上海中福会养老院2026养老护理员评价通知PDF",
+      "url": "https://rsj.sh.gov.cn/cmsres/52/525ffa7e4c5f48a6bf655eaa19998c07/1d549d37fb632d9821803f0b40576a36.pdf"
+    },
+    {
+      "ref": "19",
+      "title": "上海市家庭服务业行业协会考试公告",
+      "url": "https://www.shhsia.org.cn/index/index/ksgg.html"
+    },
+    {
+      "ref": "20",
+      "title": "第三方市场样本",
+      "url": "上海低压电工报名/培训费样本（非官方）：https://zhuanlan.zhihu.com/p/673029901"
+    },
+    {
+      "ref": "21",
+      "title": "上海本地宝",
+      "url": "2026上海家政服务员报名条件/报名方式（辅助信息，非官方）：https://sh.bendibao.com/edu/2026420/305395.shtm"
+    },
+    {
+      "ref": "22",
+      "title": "上海市2026年国民经济和社会发展计划执行情况与2026年计划草案报告",
+      "url": "家政和养老服务企业员工制转型：https://www.shanghai.gov.cn/nw12337/20260324/cb9200da4ac04fba9aea428d8c444dbe.html"
+    },
+    {
+      "ref": "23",
+      "title": "上海市人社局",
+      "url": "2026年社会化职业技能评价有关事项通知：https://rsj.sh.gov.cn/tjypx_17737/20260104/t0035_1437757.html"
+    },
+    {
+      "ref": "24",
+      "title": "沪人社规〔2025〕7号",
+      "url": "关于进一步完善职业技能提升补贴政策的通知：https://www.shanghai.gov.cn/202511bmgfxwj/20250611/589f4ed6333c4c0a924f0aae3830f774.html"
+    },
+    {
+      "ref": "25",
+      "title": "上海市2026年职业技能提升补贴目录PDF",
+      "url": "https://rsj.sh.gov.cn/cmsres/9b/9ba19f490cd44fb5bfbdd4f6dd028308/0c1f7bca8e3905c87c234f8f6edbecbb.pdf"
+    },
+    {
+      "ref": "26",
+      "title": "上海一网通办",
+      "url": "职工技能等级晋升资助（市总工会）：https://zwdt.sh.gov.cn/govPortals/bsfw/item/77f89f1a-95f1-4936-bb18-de6df6f88e67"
+    },
+    {
+      "ref": "27",
+      "title": "上海交通大学终身教育学院",
+      "url": "职业技能等级认定（人工智能训练师/网络安全；仅交大可评AI训练师二级/一级）：https://ce.sjtu.edu.cn/Rs/hb"
+    },
+    {
+      "ref": "28",
+      "title": "上海浦东政府",
+      "url": "浦东新区技能提升补贴咨询（人工智能训练师三级区补）：https://www.pudong.gov.cn/pudong-interaction-front/consult/content/df4c03e9e6f74af085b4d6121fe4e68d"
+    }
+  ]
+}

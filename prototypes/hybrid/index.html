@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技能考 - 上海补贴考试（混合版）</title>
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+<div class="proto-banner">静态原型 · 混合型 Hybrid · 数据核实 2026-05-31 · jinengkao.com/sh</div>
+<header class="site-header"><div class="container header-inner">
+  <a class="logo" href="index.html"><span>技能考</span><span class="logo-sub">jinengkao.com/sh · 上海站</span></a>
+  <nav class="nav">
+    <a href="index.html" class="active">首页</a>
+    <a href="../guide/index.html">指南型</a>
+    <a href="../directory/index.html">目录型</a>
+    <a href="../shared/policy.html">政策速查</a>
+  </nav>
+</div></header>
+<main>
+
+<!-- Hero：指南型叙事 + 目录型搜索入口 -->
+<section class="hero hero-hybrid"><div class="container">
+  <div class="hero-inner">
+    <div class="hero-badge">已收录 <span id="exam-count">9</span> 个热门项目 · 2026 目录 · 核实 2026-05-31</div>
+    <h1>把技能考试的路径、费用、补贴<br>一次看清楚</h1>
+    <p class="hero-lead">独立核验报名主体与官方认定费。先搜再考，避免把培训费当成报名费。</p>
+    <div class="hero-search">
+      <input type="search" id="search-input" class="search-input" placeholder="搜索工种：消防、AI、电商、护理…" aria-label="搜索工种">
+      <a class="btn btn-primary" href="#catalog">开始查找</a>
+    </div>
+    <div class="hero-quick">
+      快捷：
+      <a href="#" data-quick="个人可报">个人可报</a> ·
+      <a href="#" data-quick="A">A类补贴</a> ·
+      <a href="../shared/policy.html">补贴标准表</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 关键结论：指南型精华，紧凑展示 -->
+<section style="padding-top:0"><div class="container">
+  <h2 class="section-title">报名前先看</h2>
+  <div class="grid grid-2 conclusions-compact" id="conclusions"></div>
+</div></section>
+
+<!-- 目录区：场景 chip + 筛选 + 卡片网格 -->
+<section class="catalog-section" id="catalog"><div class="container">
+  <div class="catalog-header">
+    <div>
+      <h2 class="section-title" style="margin-bottom:4px">查找考试</h2>
+      <p class="section-desc" style="margin-bottom:0">按场景浏览，或用筛选精确定位</p>
+    </div>
+    <a class="btn btn-outline" href="../shared/policy.html">A/B/C 补贴对照 →</a>
+  </div>
+
+  <div class="scenario-chips" id="scenario-chips"></div>
+
+  <div class="filter-bar" style="margin-bottom:12px">
+    <select id="filter-class" class="filter-select" aria-label="补贴分类">
+      <option value="">全部分类</option>
+      <option value="A">A类 重点支持</option>
+      <option value="B">B类 急需紧缺</option>
+      <option value="C">C类 其他</option>
+    </select>
+    <select id="filter-personal" class="filter-select" aria-label="报名主体">
+      <option value="">全部报名方式</option>
+      <option value="yes">个人可报</option>
+      <option value="no">需机构代报</option>
+    </select>
+  </div>
+  <p class="result-count" id="result-count"></p>
+  <div class="grid grid-3" id="exam-list"></div>
+</div></section>
+
+<!-- 信任区：指南型方法 -->
+<section><div class="container">
+  <h2 class="section-title">我们的方法</h2>
+  <div class="grid grid-2 method-compact">
+    <div class="card"><h3>官方出处优先</h3><p>人社通知、鉴定官网、评价机构 PDF 为主来源。</p></div>
+    <div class="card"><h3>费用拆分展示</h3><p>认定费与培训费分开；补贴指考后申领。</p></div>
+    <div class="card"><h3>标注核实日期</h3><p>政策年度更新，页面标注版本与日期。</p></div>
+    <div class="card"><h3>标出报名主体</h3><p>个人可报 vs 机构代报，减少无效咨询。</p></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="container">
+  <p><strong>技能考</strong> — 把技能考试的路径、费用、补贴一次看清楚</p>
+  <p style="margin-top:8px"><a href="../shared/policy.html">政策与出处</a></p>
+  <p class="footer-disclaimer">独立信息站，非上海市人力资源和社会保障局官方网站。内容仅供查阅参考，不构成官方承诺；报名及补贴以主管部门最新政策为准。</p>
+  <p style="margin-top:12px">© 2026 技能考 · 数据口径：上海2026职业技能提升补贴目录</p>
+</div></footer>
+<script src="../shared/data.js"></script>
+<script src="../shared/app.js"></script>
+<script>
+document.getElementById('exam-count').textContent = SITE_DATA.site.examCount;
+document.getElementById('conclusions').innerHTML = SITE_DATA.keyConclusions.map((t, i) =>
+  `<div class="card conclusion-card"><div class="num">${i + 1}</div><p>${t}</p></div>`
+).join('');
+
+initHybridPage('exam-list', 'detail.html');
+
+document.querySelectorAll('[data-quick]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const q = el.dataset.quick;
+    if (q === '个人可报') {
+      document.getElementById('filter-personal').value = 'yes';
+    } else if (q === 'A') {
+      document.getElementById('filter-class').value = 'A';
+    }
+    document.getElementById('filter-personal').dispatchEvent(new Event('input'));
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.querySelector('.hero-search .btn-primary')?.addEventListener('click', (e) => {
+  if (document.getElementById('search-input').value.trim()) {
+    e.preventDefault();
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+</script>
+</body>
+</html>
