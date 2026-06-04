@@ -12,7 +12,7 @@ export function SiteFooter() {
           </div>
           <nav className="footer-links">
             <Link href="/sh">上海站首页</Link>
-            <Link href="/sh/policy">政策与出处</Link>
+            <Link href="/sh/policy">政策速查</Link>
             <Link href="/sh/tools/subsidy-calculator">补贴计算器</Link>
             <Link href="/examprep/">备考工具</Link>
           </nav>

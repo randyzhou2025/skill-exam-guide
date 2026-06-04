@@ -87,7 +87,7 @@ export function SubsidyCalculator() {
             )}
           </div>
           <p className="note">
-            补贴为<strong>考后申领</strong>，不是报名减免；具体以随申办审核为准。
+            先考试拿证，再申请补贴；报名和考试费不是直接减免。
           </p>
           {exam.slug === "internet-marketer" && (
             <div className="highlight-box">

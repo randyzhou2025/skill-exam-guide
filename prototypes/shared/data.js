@@ -3,7 +3,7 @@ window.SITE_DATA =
   "site": {
     "name": "技能考",
     "slogan": "把技能考试的路径、费用、补贴一次看清楚",
-    "domain": "jinengkao.com/sh",
+    "domain": "jinengkao.cn/sh",
     "city": "上海",
     "updatedAt": "2026-05-31",
     "policyVersion": "2026",

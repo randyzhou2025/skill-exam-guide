@@ -7,11 +7,113 @@ import { getAllExamSlugs, getExamBySlug, siteData } from "@/lib/data";
 import {
   classLabel,
   diffLabel,
-  linkifyText,
   parseSourceRefs,
   popLabel,
 } from "@/lib/format";
+import { absoluteUrl, examDescription, examTitle, pageMetadata } from "@/lib/seo";
 import { getSubsidyBreakdown, getSubsidyDisplay } from "@/lib/subsidy";
+
+type StructuredTextMode = "requirements" | "registration" | "level";
+
+type StructuredTextItem = {
+  label?: string;
+  body: string;
+};
+
+const LINK_PATTERN =
+  /((?:https?:\/\/)?(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?:\/[^\s，。；、）)]*)?)/g;
+
+function renderLinkedText(text: string) {
+  return text.split(LINK_PATTERN).map((part, index) => {
+    if (!part) return null;
+    LINK_PATTERN.lastIndex = 0;
+    if (!LINK_PATTERN.test(part)) return part;
+
+    LINK_PATTERN.lastIndex = 0;
+    const href = part.startsWith("http") ? part : `https://${part}`;
+    return (
+      <a key={`${part}-${index}`} href={href} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    );
+  });
+}
+
+function parseStructuredItem(text: string, fallbackLabel: string, index: number): StructuredTextItem {
+  const clean = text.replace(/[。；]\s*$/, "").trim();
+  const bracketLabel = clean.match(/^【([^】]+)】\s*(.+)$/);
+  if (bracketLabel) {
+    return {
+      label: bracketLabel[1],
+      body: bracketLabel[2].replace(/^[:：]\s*/, ""),
+    };
+  }
+
+  const colonLabel = clean.match(/^([^：:]{2,18})[：:]\s*(.+)$/);
+  if (colonLabel) {
+    return {
+      label: colonLabel[1].trim(),
+      body: colonLabel[2].trim(),
+    };
+  }
+
+  const leadLabel = clean.match(/^(团体申报|个人报名|机构代办|单位申报)(.+)$/);
+  if (leadLabel) {
+    return {
+      label: leadLabel[1],
+      body: leadLabel[2].replace(/^[，,：:]\s*/, ""),
+    };
+  }
+
+  return {
+    label: index === 0 ? fallbackLabel : undefined,
+    body: clean,
+  };
+}
+
+function parseStructuredText(
+  text: string,
+  mode: StructuredTextMode,
+  fallbackLabel: string
+): StructuredTextItem[] {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  const chunks =
+    mode === "level"
+      ? text
+          .split(/\n\s*\n/)
+          .map((part) => part.replace(/\s+/g, " ").trim())
+      : mode === "requirements"
+      ? normalized.split(/。\s*(?=(?:五级|四级|三级|二级|一级|初级|中级|高级|危险化学品|低压|高压))/)
+      : normalized.split(/；\s*|。\s*(?=(?:上海|团体|个人|进入|通过|按|机构|报名入口|指南|链接))/);
+
+  return chunks
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk, index) => parseStructuredItem(chunk, fallbackLabel, index));
+}
+
+function StructuredTextList({
+  text,
+  mode,
+  fallbackLabel,
+}: {
+  text: string;
+  mode: StructuredTextMode;
+  fallbackLabel: string;
+}) {
+  const items = parseStructuredText(text, mode, fallbackLabel);
+
+  return (
+    <ul className="structured-list">
+      {items.map((item, index) => (
+        <li key={`${item.label ?? "item"}-${index}`}>
+          {item.label && <span className="structured-label">{item.label}</span>}
+          <span className="structured-body">{renderLinkedText(item.body)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function generateStaticParams() {
   return getAllExamSlugs().map((slug) => ({ slug }));
@@ -20,7 +122,79 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const exam = getExamBySlug(params.slug);
   if (!exam) return { title: "未找到" };
-  return { title: exam.name };
+  return pageMetadata({
+    title: examTitle(exam),
+    description: examDescription(exam),
+    path: `/sh/exams/${exam.slug}`,
+  });
+}
+
+function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+function examJsonLd(exam: NonNullable<ReturnType<typeof getExamBySlug>>) {
+  const url = absoluteUrl(`/sh/exams/${exam.slug}`);
+  const questions = [
+    {
+      name: `上海${exam.name}可以个人报名吗？`,
+      text: exam.personalRegistration,
+    },
+    {
+      name: `上海${exam.name}报名条件是什么？`,
+      text: exam.requirements,
+    },
+    {
+      name: `上海${exam.name}怎么报名？`,
+      text: exam.registration,
+    },
+    {
+      name: `上海${exam.name}考试费用是多少？`,
+      text: exam.examFee,
+    },
+    {
+      name: `上海${exam.name}补贴金额是多少？`,
+      text: exam.subsidySummary,
+    },
+  ];
+
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "上海站",
+          item: absoluteUrl("/sh"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: exam.name,
+          item: url,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: questions.map((q) => ({
+        "@type": "Question",
+        name: q.name,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: q.text,
+        },
+      })),
+    },
+  ];
 }
 
 export default function ExamDetailPage({ params }: { params: { slug: string } }) {
@@ -29,6 +203,7 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
 
   const display = getSubsidyDisplay(exam);
   const breakdown = getSubsidyBreakdown(exam);
+  const hasStackedSupport = display.layers.length > 1;
   const refs = parseSourceRefs(exam.sourceRefs);
   const sourceLinks = refs
     .map((r) => {
@@ -45,6 +220,9 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
 
   return (
     <>
+      {examJsonLd(exam).map((data, index) => (
+        <JsonLd key={index} data={data} />
+      ))}
       <DetailAnalytics slug={exam.slug} />
       <SiteHeader variant="sh" />
       <main>
@@ -67,15 +245,15 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
           <div className="detail-grid">
             <div>
               <div className="info-block">
-                <h2>技能提升补贴（考后申领 · 市级）</h2>
+                <h2>市级技能提升补贴</h2>
                 <p>{exam.subsidySummary}</p>
                 <div className="highlight-box">
-                  市级补贴≠报名费，须<strong>先取得证书</strong>后 12 个月内通过随申办申请。在职人员通常按
-                  80% 发放；公务员、事业单位非技能岗位等通常不在范围。
+                  报名和考试费需要先按机构要求缴纳。考过并拿到证书后，再在 12 个月内通过随申办申请补贴。
+                  在职人员通常按 80% 发放。
                 </div>
               </div>
 
-              {display.layers.length > 0 && (
+              {hasStackedSupport && (
                 <div className="info-block">
                   <h2>
                     「最高可领 ¥{display.totalFull.toLocaleString()}」怎么构成（以
@@ -117,20 +295,16 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
                           <td>
                             <strong>¥{display.totalEmployed.toLocaleString()}</strong>
                           </td>
-                          <td style={{ fontSize: "0.82rem" }}>三层须分别申请，以审核为准</td>
+                          <td style={{ fontSize: "0.82rem" }}>按上表项目分别申请，以审核为准</td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
                   <p style={{ fontSize: "0.9rem" }}>
-                    以<strong>在职人员、浦东新区、工会会员</strong>为例：市补 2600 + 工会 800 + 浦东区补
-                    1440（1800×80%）≈ <strong>¥4,840</strong>。失业等按 100% 市补时，浦东全叠加最高约{" "}
-                    <strong>¥5,850</strong>。区级标准因区而异，多数区暂无统一公开标准。
+                    上表只展示已核验到可叠加的资助项；未列出的工会或区级补贴，不默认计入该项目。
                   </p>
                   <div className="highlight-box">
-                    工会资助与人社市补是<strong>两套独立政策</strong>，符合条件可都申请。详见{" "}
-                    <Link href="/sh/policy">政策速查</Link> 或{" "}
-                    <Link href="/sh/tools/subsidy-calculator">补贴计算器</Link>（市补部分）。
+                    工会资助、区级补贴与人社市补是不同政策，适用工种和申请条件不一样，须按对应政策单独审核。
                   </div>
                 </div>
               )}
@@ -185,25 +359,33 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
               {exam.registrationByLevel && (
                 <div className="info-block">
                   <h2>各等级报名方式（个人 vs 团体）</h2>
-                  {exam.registrationByLevel.split("\n\n").map((para) => (
-                    <p key={para.slice(0, 40)} style={{ marginBottom: 12, whiteSpace: "pre-line" }}>
-                      {para}
-                    </p>
-                  ))}
+                  <StructuredTextList
+                    text={exam.registrationByLevel}
+                    mode="level"
+                    fallbackLabel="等级说明"
+                  />
                 </div>
               )}
 
               <div className="info-block">
                 <h2>官方认定 / 考试费（报名时）</h2>
-                <p dangerouslySetInnerHTML={{ __html: linkifyText(exam.examFee) }} />
+                <p>{renderLinkedText(exam.examFee)}</p>
               </div>
               <div className="info-block">
                 <h2>报名条件</h2>
-                <p>{exam.requirements}</p>
+                <StructuredTextList
+                  text={exam.requirements}
+                  mode="requirements"
+                  fallbackLabel="基础条件"
+                />
               </div>
               <div className="info-block">
                 <h2>如何报名</h2>
-                <p dangerouslySetInnerHTML={{ __html: linkifyText(exam.registration) }} />
+                <StructuredTextList
+                  text={exam.registration}
+                  mode="registration"
+                  fallbackLabel="报名方式"
+                />
               </div>
               <div className="info-block">
                 <h2>热门程度与难度</h2>
@@ -217,7 +399,7 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
                 </p>
               </div>
               <div className="info-block">
-                <h2>官方出处</h2>
+                <h2>资料来源</h2>
                 <ul>{sourceLinks}</ul>
               </div>
             </div>
@@ -226,7 +408,7 @@ export default function ExamDetailPage({ params }: { params: { slug: string } })
                 <h2>快速摘要</h2>
                 <ul>
                   <li>
-                    <strong>最高可领（叠加）：</strong>
+                    <strong>{hasStackedSupport ? "最高可领：" : "市级补贴："}</strong>
                     <span style={{ color: "var(--money)", fontWeight: 800 }}>
                       ¥{display.totalFull.toLocaleString()}
                     </span>

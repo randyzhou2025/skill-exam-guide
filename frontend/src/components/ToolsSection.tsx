@@ -7,18 +7,16 @@ export function ToolsSection() {
         <div className="section-head">
           <span className="section-kicker">备考 · 工具</span>
           <h2 className="section-title">刷题备考与补贴估算，一站入口</h2>
-          <p className="section-desc">先用计算器估算能拿多少补贴，再决定是否报名备考。</p>
         </div>
         <div className="grid grid-2">
           <Link className="card tool-card is-paid" href="/examprep/">
-            <span className="tool-tag">需订阅</span>
             <span className="tool-icon" aria-hidden>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
             </span>
-            <h3>ExamMaster · 人工智能训练师</h3>
+            <h3>人工智能训练师备考（最新题库）</h3>
             <p>理论刷题、顺序练、模考、错题本、实操填空，一套搞定上岗考。</p>
             <span className="tool-cta">开始刷题 →</span>
           </Link>

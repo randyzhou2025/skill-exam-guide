@@ -99,6 +99,7 @@ a.secondary {
   display: flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none;
 }
 
 .footer img {
@@ -118,8 +119,8 @@ a.secondary {
   }
 
   .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: #2563eb;
+    text-decoration: none;
   }
 }
 

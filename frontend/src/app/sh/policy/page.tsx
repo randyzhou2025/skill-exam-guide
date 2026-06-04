@@ -1,10 +1,13 @@
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteData } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "政策速查",
-};
+export const metadata = pageMetadata({
+  title: "上海技能提升补贴政策速查",
+  description: "查看上海2026职业技能提升补贴A/B/C分类标准、申领比例、工会资助和区级补贴判断方法。",
+  path: "/sh/policy",
+});
 
 export default function PolicyPage() {
   return (
@@ -15,7 +18,7 @@ export default function PolicyPage() {
           <div className="container">
             <span className="section-kicker">政策速查</span>
             <h1>2026 上海技能提升补贴速查</h1>
-            <p>补贴标准 · 关键结论 · 费用避坑 · 官方出处索引</p>
+            <p>补贴标准 · 关键结论 · 费用避坑</p>
           </div>
         </section>
 
@@ -59,7 +62,7 @@ export default function PolicyPage() {
 
         <section>
           <div className="container">
-            <h2 className="section-title">三层补贴怎么叠加</h2>
+            <h2 className="section-title">可叠加资助怎么判断</h2>
             <p className="section-desc" style={{ marginBottom: 16 }}>
               {siteData.subsidyLayers.intro}
             </p>
@@ -133,7 +136,7 @@ export default function PolicyPage() {
 
         <section>
           <div className="container">
-            <h2 className="section-title">原始出处索引</h2>
+            <h2 className="section-title">资料来源</h2>
             <div className="info-block">
               <ul style={{ listStyle: "none", padding: 0 }}>
                 {siteData.sources.map((s) => (

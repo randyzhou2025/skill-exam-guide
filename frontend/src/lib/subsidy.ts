@@ -87,13 +87,6 @@ export function getCardSubsidyTotal(exam: Exam): number {
   return getSubsidyDisplay(exam).totalFull;
 }
 
-export function getOverallMaxSubsidy(): number {
-  return siteData.exams.reduce((max, exam) => {
-    const v = getCardSubsidyTotal(exam);
-    return v > max ? v : max;
-  }, 0);
-}
-
 export interface SubsidyBreakdown {
   classDesc: string;
   noLevel: boolean;

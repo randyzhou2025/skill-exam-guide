@@ -22,7 +22,7 @@ export function ExamCard({ exam }: { exam: Exam }) {
       </div>
       <h3>{exam.name}</h3>
       <div className="money-row">
-        <span className="money-label">最高可领（叠加）</span>
+        <span className="money-label">{display.layers.length > 1 ? "最高可领" : "市级补贴"}</span>
         <span className="money-amount">
           {total > 0 ? `¥${total.toLocaleString()}` : "见详情"}
         </span>
@@ -33,7 +33,7 @@ export function ExamCard({ exam }: { exam: Exam }) {
         </p>
       )}
       <div className="fee-line">认定/考试费：{feePreview(exam)}</div>
-      <span className="more">查看补贴构成与报名路径 →</span>
+      <span className="more">查看详情 →</span>
     </Link>
   );
 }

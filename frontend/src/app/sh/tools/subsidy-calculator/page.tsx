@@ -1,10 +1,13 @@
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SubsidyCalculator } from "@/components/SubsidyCalculator";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "补贴计算器",
-};
+export const metadata = pageMetadata({
+  title: "上海技能提升补贴计算器",
+  description: "选择工种、等级和申领身份，估算上海职业技能提升补贴金额和在职人员80%参考金额。",
+  path: "/sh/tools/subsidy-calculator",
+});
 
 export default function SubsidyCalculatorPage() {
   return (

@@ -48,7 +48,6 @@ export function LoginForm() {
   return (
     <form className="auth-card" onSubmit={onSubmit}>
       <h1>登录</h1>
-      <p className="sub">使用技能考 / ExamMaster 统一账号</p>
       {error && <p className="form-error">{error}</p>}
       <div className="form-field">
         <label htmlFor="email">邮箱</label>
@@ -126,7 +125,6 @@ export function RegisterForm() {
   return (
     <form className="auth-card" onSubmit={onSubmit}>
       <h1>注册</h1>
-      <p className="sub">注册后可使用 ExamMaster 备考工具（需订阅授权）</p>
       {error && <p className="form-error">{error}</p>}
       <div className="form-field">
         <label htmlFor="email">邮箱</label>
