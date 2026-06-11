@@ -15,4 +15,4 @@ services:
       # 容器内反代到宿主机 exam_api（与 ExamMaster compose 同机时）
       API_PROXY_TARGET: ${API_PROXY_TARGET:-http://host.docker.internal:3011}
     ports:
-      - "127.0.0.1:3020:3000"
+      - "127.0.0.1:3021:3000"
