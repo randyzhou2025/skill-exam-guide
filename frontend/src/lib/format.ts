@@ -50,8 +50,5 @@ export function linkifyText(text: string): string {
 }
 
 export function parseSourceRefs(refs: string): string[] {
-  return refs
-    .replace(/[\[\]]/g, "")
-    .split(/[\s,]+/)
-    .filter(Boolean);
+  return Array.from(refs.matchAll(/\[(\d+)\]/g), (match) => match[1]);
 }

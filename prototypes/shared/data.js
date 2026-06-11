@@ -5,12 +5,12 @@ window.SITE_DATA =
     "slogan": "把技能考试的路径、费用、补贴一次看清楚",
     "domain": "jinengkao.cn/sh",
     "city": "上海",
-    "updatedAt": "2026-05-31",
+    "updatedAt": "2026-06-10",
     "policyVersion": "2026",
     "examCount": 9
   },
   "keyConclusions": [
-    "个人可直接报名或预约：消防设施操作员、人工智能训练师、网络与信息安全管理员、全媒体运营师、电子商务师（网商）、互联网营销师（直播销售员）、家政服务员（以协会当期公告为准）。",
+    "个人可直接报名或预约：消防设施操作员、人工智能训练师、网络与信息安全管理员（信息安全/网络安全方向四级、三级）、全媒体运营师、电子商务师（网商）、互联网营销师（直播销售员）、家政服务员（家务/母婴/家庭照护方向五级至三级）。",
     "通常必须通过机构/单位组织报名：特种作业人员（低压/高压电工、焊接与热切割、高处作业等）和养老护理员。养老护理员2026年上海中福会养老院公告明确\"不接受个人申报\"。",
     "费用要拆开看：官方考务/认定费通常为几百元；培训机构收费是另一项费用，可能从数百到数千元不等，不等同于官方报名费。",
     "补贴不是报名即领，而是取得目录内证书后按上海政策申领。不同身份按不同比例享受；在职人员通常需获证后持续在沪就业满6个月。"
@@ -134,16 +134,16 @@ window.SITE_DATA =
       "scenario": "digital-ai",
       "subsidyClass": "A",
       "subsidySummary": "A类；四级2600元，三级3250元（更高等级按A类标准）",
-      "personalRegistration": "是。上海交大、上海市计算技术研究所公告均写明团体申报和个人申报。",
+      "personalRegistration": "四级/三级可个人直报，不需要通过培训机构，也没有官方强制培训前置。网络安全方向优先看上海市信息安全行业协会或上海市计算技术研究所；上海交大2026公告仅列信息安全管理员方向。",
       "personalAllowed": true,
-      "requirements": "年满16周岁并符合国家职业标准。三级一般需要更充分的网络、安全、运维或相关学历/工作经历支撑。",
-      "registration": "上海交大或上海市计算技术研究所个人窗口报名；按公告提交身份证、学历/学信网材料、工作年限或社保证明等，审核后缴费。链接同上：https://gjzs.sjtu.edu.cn/skill；https://sh-sict.com/e/member/login/",
-      "examFee": "官方认定费：四级500元，三级550元。",
+      "requirements": "年满16周岁并符合国家职业标准。四级/三级通常按工作年限、已有证书、相关学历或专业背景等路径申报；是否能报三级要以评价机构现场/材料审核为准。",
+      "registration": "上海市信息安全行业协会：浦东新区懿德路519号1号楼902-903室，受理信息安全管理员/网络安全管理员四级、三级个人报名；上海市计算技术研究所：静安区愚园路546号8号楼2楼207室，受理信息安全管理员/网络安全管理员四级、三级个人报名；上海交通大学：长宁区法华镇路535号主楼216室，2026公告仅列信息安全管理员四级、三级。审核后缴费。",
+      "examFee": "官方认定费：四级500元，三级550元。培训机构几千元报价通常是培训费/代办服务费打包，不是个人直报考务费。",
       "popularity": "中高。网络安全岗位刚需，但公开报名人数未见统一披露；热度低于消防、特种作业和AI训练师。",
       "popularityLevel": "medium_high",
       "difficulty": "偏高。对网络基础、安全工具、应急处置和实操环境理解有要求。",
       "difficultyLevel": "hard",
-      "sourceRefs": "[10][11]"
+      "sourceRefs": "[10][11][23][29]"
     },
     {
       "name": "全媒体运营师",
@@ -224,16 +224,16 @@ window.SITE_DATA =
       "scenario": "care-service",
       "subsidyClass": "A",
       "subsidySummary": "A类；五级1950元，四级2600元，三级3250元（更高等级按A类标准）",
-      "personalRegistration": "一般可个人申报，也可团体申报；但应以上海市家庭服务业行业协会当期考试公告为准。",
+      "personalRegistration": "可以个人直报，不需要通过培训机构，也没有官方强制培训前置。个人到上海市家庭服务业行业协会窗口办理报名。",
       "personalAllowed": true,
-      "requirements": "年满16周岁并符合对应等级申报条件。五级可按拟从事/从事本职业申报；四级/三级按工作年限、证书或相关学历路径。",
-      "registration": "关注上海市家庭服务业行业协会“考试公告”栏目，按当期公告办理；协会公告页：https://www.shhsia.org.cn/index/index/ksgg.html；如页面异常，可在人社“职业技能评价机构（项目）查询”中检索评价机构。",
-      "examFee": "2026官方考核费页面未能稳定访问，未取得可核验费用表；费用须以协会当期公告/现场审核缴费通知为准。",
+      "requirements": "年满16周岁并符合对应等级申报条件。五级可按拟从事/从事本职业申报；四级/三级按工作年限、已有证书或相关学历路径审核。",
+      "registration": "个人报名：到上海市家庭服务业行业协会窗口办理，地址为长宁区天山路1800号7号楼102室。受理时间：周一至周五9:30-16:00；咨询电话021-68880258。",
+      "examFee": "官方评价考核费：家务服务员五级350元、四级400元、三级450元；母婴护理员五级400元、四级450元、三级530元；家庭照护员五级420元、四级460元、三级550元。",
       "popularity": "高。家政服务、家庭照护、整理收纳等需求强；上海政策持续推动家政服务提质扩容。",
       "popularityLevel": "high",
       "difficulty": "低到中等。五级相对基础，三级对服务流程、照护能力和规范化要求更高。",
       "difficultyLevel": "easy",
-      "sourceRefs": "[19][21][22]"
+      "sourceRefs": "[19][22][23][30]"
     }
   ],
   "excluded": [
@@ -263,7 +263,7 @@ window.SITE_DATA =
     {
       "ref": "2",
       "title": "上海市人社局/财政局",
-      "url": "职业技能提升补贴政策及A/B/C标准：https://www.shanghai.gov.cn/202511bmgfxwj/20250611/589f4ed6333c4c0a924f0aae3830f774.html"
+      "url": "https://www.shanghai.gov.cn/202511bmgfxwj/20250611/589f4ed6333c4c0a924f0aae3830f774.html"
     },
     {
       "ref": "3",
@@ -278,7 +278,7 @@ window.SITE_DATA =
     {
       "ref": "5",
       "title": "国家消防救援局",
-      "url": "消防设施操作员2025报名/取证数据：https://www.119.gov.cn/zfxxgk/fdzdgknr/tzgg/2026/53762.shtml"
+      "url": "https://www.119.gov.cn/zfxxgk/fdzdgknr/tzgg/2026/53762.shtml"
     },
     {
       "ref": "6",
@@ -288,47 +288,47 @@ window.SITE_DATA =
     {
       "ref": "7",
       "title": "上海一网通办",
-      "url": "特种作业人员职业资格认定（初次取证）：https://zwdt.sh.gov.cn/govPortals/bsfw/item/b57623c5-1a41-4501-a9d4-471ded4d622b"
+      "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/b57623c5-1a41-4501-a9d4-471ded4d622b"
     },
     {
       "ref": "8",
       "title": "上海市考试考务费目录清单",
-      "url": "特种作业人员安全技术考试费：https://zwdt.sh.gov.cn/govPortals/column/qdList/table4.html"
+      "url": "https://zwdt.sh.gov.cn/govPortals/column/qdList/table4.html"
     },
     {
       "ref": "9",
       "title": "上海市应急管理局",
-      "url": "各区安全培训机构名录查询汇总：https://yjglj.sh.gov.cn/xxgk/xxgkml/aqsc/20220105/004148220e6541449db94fd63254bd03.html"
+      "url": "https://yjglj.sh.gov.cn/xxgk/xxgkml/aqsc/20220105/004148220e6541449db94fd63254bd03.html"
     },
     {
       "ref": "10",
       "title": "上海交通大学",
-      "url": "2026人工智能训练师/网络与信息安全管理员评价通知PDF：https://rsj.sh.gov.cn/cmsres/df/df046bdb49744910a462cbec3000ffeb/ebbaa0bcb8f09e4d2d11397545326d41.pdf"
+      "url": "https://rsj.sh.gov.cn/cmsres/df/df046bdb49744910a462cbec3000ffeb/ebbaa0bcb8f09e4d2d11397545326d41.pdf"
     },
     {
       "ref": "11",
       "title": "上海市计算技术研究所",
-      "url": "2026人工智能训练师/网络安全等评价通知PDF：https://rsj.sh.gov.cn/cmsres/18/18fd9000ecf6408fb17be488c7cb7c32/21d6e1d8a586ebafe07b1dd45c6167d7.pdf"
+      "url": "https://rsj.sh.gov.cn/cmsres/18/18fd9000ecf6408fb17be488c7cb7c32/21d6e1d8a586ebafe07b1dd45c6167d7.pdf"
     },
     {
       "ref": "12",
       "title": "上海人社报",
-      "url": "人工智能训练师评价人数报道PDF：https://rsj.sh.gov.cn/dzb/rsj/2026-04-02/pdf/01.pdf"
+      "url": "https://rsj.sh.gov.cn/dzb/rsj/2026-04-02/pdf/01.pdf"
     },
     {
       "ref": "13",
       "title": "上海市多媒体行业协会",
-      "url": "2026全媒体运营师评价通知PDF：https://rsj.sh.gov.cn/cmsres/9b/9b9c55a8a590498786ac3e5a8dd64c49/f09ba1e4e88c8fafb838e7e2a8f5985f.pdf"
+      "url": "https://rsj.sh.gov.cn/cmsres/9b/9b9c55a8a590498786ac3e5a8dd64c49/f09ba1e4e88c8fafb838e7e2a8f5985f.pdf"
     },
     {
       "ref": "14",
       "title": "上海市电子商务行业协会",
-      "url": "2026电子商务师（网商）评价通知PDF：https://rsj.sh.gov.cn/cmsres/4e/4e7c5bc66911419ea078dab322497006/ded946d6ddb9b4d76a1d3393b7fab339.pdf"
+      "url": "https://rsj.sh.gov.cn/cmsres/4e/4e7c5bc66911419ea078dab322497006/ded946d6ddb9b4d76a1d3393b7fab339.pdf"
     },
     {
       "ref": "15",
       "title": "上海商学院",
-      "url": "2026互联网营销师（直播销售员）评价通知：https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440526.html"
+      "url": "https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440526.html"
     },
     {
       "ref": "16",
@@ -338,7 +338,7 @@ window.SITE_DATA =
     {
       "ref": "17",
       "title": "上海中福会养老院",
-      "url": "2026养老护理员评价通知：https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440532.html"
+      "url": "https://rsj.sh.gov.cn/tzyjndjpj_17837/20260508/t0035_1440532.html"
     },
     {
       "ref": "18",
@@ -348,27 +348,37 @@ window.SITE_DATA =
     {
       "ref": "19",
       "title": "上海市家庭服务业行业协会考试公告",
-      "url": "https://www.shhsia.org.cn/index/index/ksgg.html"
+      "url": "https://www.shhsia.org.cn/index/index/ksggxx.html?id=7"
     },
     {
       "ref": "20",
       "title": "第三方市场样本",
-      "url": "上海低压电工报名/培训费样本（非官方）：https://zhuanlan.zhihu.com/p/673029901"
+      "url": "https://zhuanlan.zhihu.com/p/673029901"
     },
     {
       "ref": "21",
       "title": "上海本地宝",
-      "url": "2026上海家政服务员报名条件/报名方式（辅助信息，非官方）：https://sh.bendibao.com/edu/2026420/305395.shtm"
+      "url": "https://sh.bendibao.com/edu/2026420/305395.shtm"
     },
     {
       "ref": "22",
       "title": "上海市2026年国民经济和社会发展计划执行情况与2026年计划草案报告",
-      "url": "家政和养老服务企业员工制转型：https://www.shanghai.gov.cn/nw12337/20260324/cb9200da4ac04fba9aea428d8c444dbe.html"
+      "url": "https://www.shanghai.gov.cn/nw12337/20260324/cb9200da4ac04fba9aea428d8c444dbe.html"
     },
     {
       "ref": "23",
       "title": "上海市人社局",
-      "url": "2026年社会化职业技能评价有关事项通知：https://rsj.sh.gov.cn/tjypx_17737/20260104/t0035_1437757.html"
+      "url": "https://rsj.sh.gov.cn/tjypx_17737/20260104/t0035_1437757.html"
+    },
+    {
+      "ref": "29",
+      "title": "上海市信息安全行业协会",
+      "url": "https://rsj.sh.gov.cn/cmsres/de/debfe693740b4a37aebd0e8e68d34efc/95d73b60f86acb2c6687b39d0393b8be.pdf"
+    },
+    {
+      "ref": "30",
+      "title": "上海市家庭服务业行业协会公告图片",
+      "url": "https://www.shhsia.org.cn/uploads/20260116/dde0b09c18fc0a46633151ba75ad8a66.png"
     }
   ]
 }

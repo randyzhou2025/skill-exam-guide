@@ -84,7 +84,7 @@ function parseStructuredText(
           .map((part) => part.replace(/\s+/g, " ").trim())
       : mode === "requirements"
       ? normalized.split(/。\s*(?=(?:五级|四级|三级|二级|一级|初级|中级|高级|危险化学品|低压|高压))/)
-      : normalized.split(/；\s*|。\s*(?=(?:上海|团体|个人|进入|通过|按|机构|报名入口|指南|链接))/);
+      : normalized.split(/；\s*|。\s*(?=(?:上海|团体|个人|进入|通过|准考证|受理时间|按|机构|报名入口|指南|链接))/);
 
   return chunks
     .map((chunk) => chunk.trim())
@@ -106,7 +106,10 @@ function StructuredTextList({
   return (
     <ul className="structured-list">
       {items.map((item, index) => (
-        <li key={`${item.label ?? "item"}-${index}`}>
+        <li
+          key={`${item.label ?? "item"}-${index}`}
+          className={item.label ? undefined : "is-unlabeled"}
+        >
           {item.label && <span className="structured-label">{item.label}</span>}
           <span className="structured-body">{renderLinkedText(item.body)}</span>
         </li>
